@@ -1,0 +1,125 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+
+    --card: 220 40% 10%;
+    --card-foreground: 210 40% 96%;
+
+    --popover: 220 40% 10%;
+    --popover-foreground: 210 40% 96%;
+
+    --primary: 160 84% 39%;
+    --primary-foreground: 220 47% 6%;
+
+    --secondary: 215 28% 17%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 217 20% 14%;
+    --muted-foreground: 215 16% 57%;
+
+    --accent: 160 60% 45%;
+    --accent-foreground: 220 47% 6%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 20% 18%;
+    --input: 217 20% 18%;
+    --ring: 160 84% 39%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 40% 8%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 160 84% 39%;
+    --sidebar-primary-foreground: 220 47% 6%;
+    --sidebar-accent: 217 20% 14%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 217 20% 18%;
+    --sidebar-ring: 160 84% 39%;
+
+    /* Custom tokens */
+    --glass: 220 40% 12%;
+    --glass-border: 217 20% 22%;
+    --emerald: 160 84% 39%;
+    --emerald-light: 160 70% 50%;
+    --emerald-glow: 160 84% 39%;
+    --blue-deep: 222 47% 6%;
+    --slate-mid: 215 28% 17%;
+    --gold: 45 93% 58%;
+    --red-soft: 0 72% 51%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 96%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-glass-border rounded-2xl shadow-xl;
+  }
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-card/80 hover:shadow-2xl hover:shadow-primary/10;
+  }
+  .gradient-bg {
+    background: linear-gradient(
+      135deg,
+      hsl(222 47% 6%) 0%,
+      hsl(215 28% 12%) 50%,
+      hsl(220 40% 8%) 100%
+    );
+  }
+  .gradient-emerald {
+    background: linear-gradient(
+      135deg,
+      hsl(160 84% 39%) 0%,
+      hsl(160 70% 50%) 100%
+    );
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(160 84% 39%),
+      hsl(160 70% 60%)
+    );
+  }
+  .gradient-text-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(45 93% 58%), hsl(35 91% 65%));
+  }
+  .input-glass {
+    @apply bg-secondary/60 backdrop-blur-sm border border-glass-border rounded-xl text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all duration-200;
+  }
+  .btn-predict {
+    @apply gradient-emerald text-primary-foreground font-semibold rounded-xl shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/40 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-lg;
+  }
+  .section-title {
+    @apply text-2xl font-bold text-foreground flex items-center gap-3;
+  }
+  .label-text {
+    @apply text-sm font-medium text-muted-foreground mb-1.5 block;
+  }
+  .error-text {
+    @apply text-xs text-destructive mt-1;
+  }
+}
